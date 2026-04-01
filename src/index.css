@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 220 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    --primary: 215 28% 17%;
+    --primary-foreground: 210 20% 98%;
+
+    --secondary: 210 16% 93%;
+    --secondary-foreground: 220 20% 10%;
+
+    --muted: 210 14% 95%;
+    --muted-foreground: 215 14% 45%;
+
+    --accent: 210 16% 93%;
+    --accent-foreground: 220 20% 10%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 20% 90%;
+    --input: 214 20% 90%;
+    --ring: 215 28% 17%;
+
+    --radius: 0.5rem;
+
+    /* OkraTrack operational colors */
+    --ok: 152 60% 40%;
+    --ok-foreground: 0 0% 100%;
+    --ok-muted: 152 40% 94%;
+
+    --blocked: 0 72% 51%;
+    --blocked-foreground: 0 0% 100%;
+    --blocked-muted: 0 60% 95%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --warning-muted: 38 80% 94%;
+
+    --info: 210 70% 50%;
+    --info-foreground: 0 0% 100%;
+    --info-muted: 210 60% 95%;
+
+    --sidebar-background: 215 28% 14%;
+    --sidebar-foreground: 210 20% 85%;
+    --sidebar-primary: 152 60% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 25% 20%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 215 20% 22%;
+    --sidebar-ring: 152 60% 50%;
+    --sidebar-muted: 215 15% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  .status-blocked {
+    @apply bg-[hsl(var(--blocked-muted))] text-[hsl(var(--blocked))] border border-[hsl(var(--blocked)/0.3)];
+  }
+  .status-ok {
+    @apply bg-[hsl(var(--ok-muted))] text-[hsl(var(--ok))] border border-[hsl(var(--ok)/0.3)];
+  }
+  .status-warning {
+    @apply bg-[hsl(var(--warning-muted))] text-[hsl(var(--warning))] border border-[hsl(var(--warning)/0.3)];
+  }
+  .status-info {
+    @apply bg-[hsl(var(--info-muted))] text-[hsl(var(--info))] border border-[hsl(var(--info)/0.3)];
+  }
+  .kpi-card {
+    @apply bg-card rounded-lg border p-4 shadow-sm;
+  }
+  .section-header {
+    @apply text-lg font-semibold text-foreground mb-4;
+  }
+  .data-table {
+    @apply w-full text-sm;
+  }
+  .pulse-blocked {
+    animation: pulse-red 2s ease-in-out infinite;
+  }
+  @keyframes pulse-red {
+    0%, 100% { box-shadow: 0 0 0 0 hsl(0 72% 51% / 0.2); }
+    50% { box-shadow: 0 0 0 8px hsl(0 72% 51% / 0); }
+  }
+}
